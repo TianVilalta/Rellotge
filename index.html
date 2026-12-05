@@ -104,6 +104,19 @@
             overflow: hidden;
         }
 
+        /* Degradat inferior per millorar el contrast de l'animació i els punts */
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 35%;
+            background: linear-gradient(to top, rgba(18, 18, 18, 0.78), transparent);
+            pointer-events: none;
+            z-index: 5;
+        }
+
         .slides {
             width: 100%;
             height: 100%;
@@ -123,6 +136,67 @@
 
         .slide.active {
             opacity: 1;
+        }
+
+        /* Indicador animat "Descobrir" + fletxa */
+        .scroll-discover {
+            position: absolute;
+            bottom: 72px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            cursor: pointer;
+            opacity: 0;
+            animation: fadeInDiscover 1.2s ease 0.4s forwards;
+            transition: color 0.3s ease, opacity 0.4s ease;
+        }
+
+        .scroll-discover:hover {
+            color: #ffffff;
+        }
+
+        .scroll-discover.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .discover-text {
+            font-size: 0.75rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .discover-arrow {
+            font-size: 1.1rem;
+            line-height: 1;
+            animation: bounceArrow 2s infinite ease-in-out;
+        }
+
+        @keyframes fadeInDiscover {
+            from {
+                opacity: 0;
+                transform: translate(-50%, 10px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        @keyframes bounceArrow {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(7px);
+            }
         }
 
         .dots-container {
@@ -473,6 +547,15 @@
                 letter-spacing: 4px;
             }
 
+            .scroll-discover {
+                bottom: 64px;
+            }
+
+            .discover-text {
+                font-size: 0.7rem;
+                letter-spacing: 3px;
+            }
+
             .catalog {
                 padding: 50px 15px;
             }
@@ -518,6 +601,13 @@
                 <div class="slide" style="background-image: url('images/11.png');"></div>
                 <div class="slide" style="background-image: url('images/12.jpg'); background-position: right center;"></div>
             </div>
+
+            <!-- Animació d'entrada per baixar i explorar -->
+            <a class="scroll-discover" id="discoverBtn" onclick="scrollToCatalog()" aria-label="Descobrir el catàleg">
+                <span class="discover-text">Descobrir</span>
+                <span class="discover-arrow">&#8595;</span>
+            </a>
+
             <div class="dots-container">
                 <div class="dot active" onclick="setSlide(0)"></div>
                 <div class="dot" onclick="setSlide(1)"></div>
@@ -525,7 +615,7 @@
             </div>
         </section>
 
-        <section class="catalog">
+        <section class="catalog" id="catalogSection">
             <div class="grid">
                 
                 <div class="card" onclick="openProduct('classic')">
@@ -624,6 +714,25 @@
 
         let currentProductKey = null;
         let currentPhotoIndex = 0;
+
+        // --- DESPLAÇAMENT FINS AL CATÀLEG ---
+        function scrollToCatalog() {
+            const catalog = document.getElementById('catalogSection');
+            if (catalog) {
+                catalog.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Oculta suaument l'indicador "Descobrir" quan l'usuari ja ha baixat
+        const discoverBtn = document.getElementById('discoverBtn');
+        window.addEventListener('scroll', () => {
+            if (!discoverBtn) return;
+            if (window.scrollY > 80) {
+                discoverBtn.classList.add('hidden');
+            } else {
+                discoverBtn.classList.remove('hidden');
+            }
+        });
 
         // --- NAVEGACIÓ ENTRE VISTES ---
         function showHome() {
