@@ -33,14 +33,12 @@
             background-color: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(8px);
             z-index: 1000;
-            /* Línia contínua de punt a punt de la pantalla */
             border-bottom: 1px solid rgba(255, 255, 255, 0.2);
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
-        /* Contenidor intern per mantenir els marges visuals dels textos i botons */
         .nav-content {
             width: 90%;
             max-width: 1200px;
@@ -104,7 +102,6 @@
             overflow: hidden;
         }
 
-        /* Degradat inferior per millorar el contrast de l'animació i els punts */
         .hero::after {
             content: '';
             position: absolute;
@@ -232,7 +229,7 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 30px;
         }
 
@@ -630,9 +627,15 @@
                     <p class="price">150 €</p>
                 </div>
 
-                <div class="card" onclick="openProduct('black')">
+                <div class="card" onclick="openProduct('grey')">
                     <img src="images/06.png" alt="Gris" class="clock-img">
                     <h3>Gris</h3>
+                    <p class="price">150 €</p>
+                </div>
+
+                <div class="card" onclick="openProduct('black')">
+                    <img src="images/DSC00271.JPG" alt="Negre" class="clock-img">
+                    <h3>Negre</h3>
                     <p class="price">150 €</p>
                 </div>
 
@@ -687,7 +690,6 @@
             <div class="modal-body">
                 <p>Aquest rellotge disposa d'un mecanisme especial de reserva d'energia dissenyat per guardar la informació de l'hora en cas de pèrdua de llum o desconnexió elèctrica, no obstant, les llums no s'encendran.</p>
                 <p>El dispositiu no canvia d'hora de manera automàtica durant els canvis horaris de la temporada. Per aquest motiu, s'inclouen dos botons que permeten ajustar l'hora manualment de forma ràpida i senzilla.</p>
-               
             </div>
         </div>
     </div>
@@ -705,10 +707,15 @@
                 images: ['images/05.png', 'images/08.jpg'],
                 stock: 1
             },
-            'black': {
+            'grey': {
                 title: 'Gris',
                 images: ['images/06.png', 'images/09.jpg'],
                 stock: 0
+            },
+            'black': {
+                title: 'Negre',
+                images: ['images/DSC00271.JPG', 'images/07.jpg'],
+                stock: 1
             }
         };
 
@@ -723,7 +730,6 @@
             }
         }
 
-        // Oculta suaument l'indicador "Descobrir" quan l'usuari ja ha baixat
         const discoverBtn = document.getElementById('discoverBtn');
         window.addEventListener('scroll', () => {
             if (!discoverBtn) return;
