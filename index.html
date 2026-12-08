@@ -351,7 +351,8 @@
         /* Miniatures inferiors */
         .thumbnails {
             display: flex;
-            gap: 15px;
+            flex-wrap: wrap;
+            gap: 12px;
             justify-content: center;
         }
 
@@ -435,12 +436,13 @@
 
         .options {
             display: flex;
-            gap: 15px;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .option-btn {
-            flex: 1;
-            padding: 12px 20px;
+            flex: 1 1 90px;
+            padding: 12px 18px;
             background: #1a1a1a;
             border: 1px solid #333;
             color: #fff;
@@ -460,15 +462,6 @@
             opacity: 0.3;
             cursor: not-allowed;
             border-color: #222;
-        }
-
-        .product-desc {
-            line-height: 1.6;
-            color: #aaa;
-            font-weight: 300;
-            font-size: 0.95rem;
-            border-top: 1px solid #222;
-            padding-top: 20px;
         }
 
         /* Modal d'Informació */
@@ -594,8 +587,12 @@
     <div id="home-view">
         <section class="hero">
             <div class="slides">
-                <div class="slide active" style="background-image: url('images/10.png');"></div>
-                <div class="slide" style="background-image: url('images/11.png');"></div>
+                <div class="slide active" style="background-image: url('images/DSC00265.JPG');"></div>
+                <div class="slide" style="background-image: url('images/DSC00271.JPG');"></div>
+                <div class="slide" style="background-image: url('images/DSC00289.JPG');"></div>
+                <div class="slide" style="background-image: url('images/DSC00297.JPG');"></div>
+                <div class="slide" style="background-image: url('images/DSC00304.JPG');"></div>
+                <div class="slide" style="background-image: url('images/Untitled render 4048.png');"></div>
                 <div class="slide" style="background-image: url('images/12.jpg'); background-position: right center;"></div>
             </div>
 
@@ -609,12 +606,16 @@
                 <div class="dot active" onclick="setSlide(0)"></div>
                 <div class="dot" onclick="setSlide(1)"></div>
                 <div class="dot" onclick="setSlide(2)"></div>
+                <div class="dot" onclick="setSlide(3)"></div>
+                <div class="dot" onclick="setSlide(4)"></div>
+                <div class="dot" onclick="setSlide(5)"></div>
+                <div class="dot" onclick="setSlide(6)"></div>
             </div>
         </section>
 
         <section class="catalog" id="catalogSection">
             <div class="grid">
-                
+
                 <div class="card" onclick="openProduct('classic')">
                     <img src="images/04.png" alt="Ferro" class="clock-img">
                     <h3>Ferro</h3>
@@ -634,7 +635,7 @@
                 </div>
 
                 <div class="card" onclick="openProduct('black')">
-                    <img src="images/DSC00271.JPG" alt="Negre" class="clock-img">
+                    <img src="images/DSC00297.JPG" alt="Negre" class="clock-img">
                     <h3>Negre</h3>
                     <p class="price">150 €</p>
                 </div>
@@ -647,7 +648,7 @@
     <div id="product-view">
         <a class="back-btn" onclick="showHome()">&larr; Tornar</a>
         <div class="product-container">
-            
+
             <!-- Columna Esquerra: Galeria -->
             <div class="gallery-container">
                 <div class="main-image-wrapper">
@@ -655,10 +656,7 @@
                     <button class="arrow prev" onclick="changeProductPhoto(-1)">&#10094;</button>
                     <button class="arrow next" onclick="changeProductPhoto(1)">&#10095;</button>
                 </div>
-                <div class="thumbnails">
-                    <img id="thumb-0" class="thumb active" src="" onclick="setProductPhoto(0)">
-                    <img id="thumb-1" class="thumb" src="" onclick="setProductPhoto(1)">
-                </div>
+                <div class="thumbnails" id="product-thumbnails"></div>
             </div>
 
             <!-- Columna Dreta: Detalls, Estoc i Opcions -->
@@ -674,6 +672,7 @@
                     <div class="options">
                         <button class="option-btn active" onclick="selectOption(this)">Peu</button>
                         <button class="option-btn" onclick="selectOption(this)">Paret</button>
+                        <button class="option-btn" onclick="selectOption(this)">/</button>
                     </div>
                 </div>
 
@@ -699,22 +698,39 @@
         const products = {
             'classic': {
                 title: 'Ferro',
-                images: ['images/04.png', 'images/07.jpg'],
+                images: [
+                    'images/04.png',
+                    'images/DSC00271.JPG',
+                    'images/DSC00289.JPG',
+                    'images/07.jpg'
+                ],
                 stock: 0
             },
             'copper': {
                 title: 'Ferro Clar',
-                images: ['images/05.png', 'images/08.jpg'],
+                images: [
+                    'images/05.png',
+                    'images/08.jpg'
+                ],
                 stock: 1
             },
             'grey': {
                 title: 'Gris',
-                images: ['images/06.png', 'images/09.jpg'],
+                images: [
+                    'images/06.png',
+                    'images/DSC00265.JPG',
+                    'images/09.jpg'
+                ],
                 stock: 0
             },
             'black': {
                 title: 'Negre',
-                images: ['images/DSC00271.JPG', 'images/07.jpg'],
+                images: [
+                    'images/DSC00297.JPG',
+                    'images/DSC00304.JPG',
+                    'images/Untitled render 4048.png',
+                    'images/07.jpg'
+                ],
                 stock: 1
             }
         };
@@ -753,7 +769,7 @@
             const product = products[productKey];
 
             document.getElementById('product-title').innerText = product.title;
-            
+
             // Gestió de l'Estoc
             const stockContainer = document.getElementById('product-stock');
             const optionBtns = document.querySelectorAll('.option-btn');
@@ -768,10 +784,18 @@
                 optionBtns.forEach(btn => btn.disabled = true);
             }
 
-            // Carregar imatges
-            document.getElementById('thumb-0').src = product.images[0];
-            document.getElementById('thumb-1').src = product.images[1];
-            
+            // Generar miniatures dinàmicament segons el nombre d'imatges del producte
+            const thumbsContainer = document.getElementById('product-thumbnails');
+            thumbsContainer.innerHTML = '';
+            product.images.forEach((imgSrc, idx) => {
+                const thumb = document.createElement('img');
+                thumb.src = imgSrc;
+                thumb.className = idx === 0 ? 'thumb active' : 'thumb';
+                thumb.alt = `${product.title} ${idx + 1}`;
+                thumb.onclick = () => setProductPhoto(idx);
+                thumbsContainer.appendChild(thumb);
+            });
+
             updateProductGallery();
 
             document.getElementById('home-view').style.display = 'none';
@@ -794,12 +818,14 @@
         function updateProductGallery() {
             const images = products[currentProductKey].images;
             document.getElementById('product-main-img').src = images[currentPhotoIndex];
-            
-            document.getElementById('thumb-0').classList.toggle('active', currentPhotoIndex === 0);
-            document.getElementById('thumb-1').classList.toggle('active', currentPhotoIndex === 1);
+
+            const thumbs = document.querySelectorAll('#product-thumbnails .thumb');
+            thumbs.forEach((thumb, idx) => {
+                thumb.classList.toggle('active', idx === currentPhotoIndex);
+            });
         }
 
-        // Selecció d'opció Peu / Paret
+        // Selecció d'opció Peu / Paret / "/"
         function selectOption(btn) {
             if (btn.disabled) return;
             const buttons = btn.parentElement.querySelectorAll('.option-btn');
