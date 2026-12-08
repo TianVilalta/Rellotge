@@ -23,17 +23,19 @@
             scroll-behavior: smooth;
         }
 
-        /* Barra de navegació completa d'esquerra a dreta (100% d'amplada) */
+        /* Barra de navegació Liquid Glass */
         nav {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 75px;
-            background-color: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(8px);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(18, 18, 18, 0.52) 100%);
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
             z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 28px rgba(0, 0, 0, 0.35);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -68,8 +70,11 @@
         }
 
         .info-btn {
-            background: none;
-            border: 1px solid rgba(255, 255, 255, 0.6);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.25);
             color: #ffffff;
             width: 32px;
             height: 32px;
@@ -84,9 +89,10 @@
         }
 
         .info-btn:hover {
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.92);
             color: #000000;
-            border-color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 6px 18px rgba(255, 255, 255, 0.2);
         }
 
         /* --- VISTA INICIAL / PORTADA --- */
@@ -202,14 +208,21 @@
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 12px;
+            gap: 10px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px) saturate(150%);
+            -webkit-backdrop-filter: blur(16px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 6px 20px rgba(0, 0, 0, 0.25);
             z-index: 10;
         }
 
         .dot {
-            width: 10px;
-            height: 10px;
-            background-color: rgba(255, 255, 255, 0.3);
+            width: 8px;
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.35);
             border-radius: 50%;
             cursor: pointer;
             transition: background-color 0.3s, transform 0.3s;
@@ -217,10 +230,10 @@
 
         .dot.active {
             background-color: #ffffff;
-            transform: scale(1.3);
+            transform: scale(1.25);
         }
 
-        /* Catàleg */
+        /* Catàleg Liquid Glass */
         .catalog {
             padding: 80px 20px;
             max-width: 1200px;
@@ -234,26 +247,32 @@
         }
 
         .card {
-            background-color: #1a1a1a;
-            border: 1px solid #2a2a2a;
-            border-radius: 12px;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 55%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
             padding: 25px;
             text-align: center;
-            transition: transform 0.3s, border-color 0.3s;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 12px 32px rgba(0, 0, 0, 0.35);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
             cursor: pointer;
         }
 
         .card:hover {
-            transform: translateY(-5px);
-            border-color: #555;
+            transform: translateY(-6px);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 60%, rgba(255, 255, 255, 0.015) 100%);
+            border-color: rgba(255, 255, 255, 0.28);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 18px 40px rgba(0, 0, 0, 0.45);
         }
 
         .clock-img {
             width: 100%;
             aspect-ratio: 1/1;
             object-fit: cover;
-            border-radius: 6px;
+            border-radius: 10px;
             margin-bottom: 20px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
         }
 
         .card h3 {
@@ -265,7 +284,7 @@
 
         .price {
             font-size: 1.1rem;
-            color: #888;
+            color: #a0a0a0;
             font-weight: 300;
         }
 
@@ -279,16 +298,25 @@
 
         .back-btn {
             display: inline-block;
-            color: #aaa;
+            color: #c5c5c5;
             text-decoration: none;
             font-size: 0.9rem;
             margin-bottom: 30px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
             cursor: pointer;
-            transition: color 0.3s;
+            transition: all 0.3s ease;
         }
 
         .back-btn:hover {
             color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.26);
         }
 
         .product-container {
@@ -309,10 +337,11 @@
             position: relative;
             width: 100%;
             aspect-ratio: 1/1;
-            border-radius: 12px;
+            border-radius: 18px;
             overflow: hidden;
-            background-color: #1a1a1a;
-            border: 1px solid #2a2a2a;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 14px 36px rgba(0, 0, 0, 0.4);
         }
 
         .main-image-wrapper img {
@@ -321,15 +350,18 @@
             object-fit: cover;
         }
 
-        /* Fletxes de navegació */
+        /* Fletxes de navegació Liquid Glass */
         .arrow {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(14px) saturate(150%);
+            -webkit-backdrop-filter: blur(14px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 14px rgba(0, 0, 0, 0.3);
             color: white;
-            border: none;
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             width: 40px;
             height: 40px;
             border-radius: 50%;
@@ -337,12 +369,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.3s;
+            transition: all 0.3s ease;
             user-select: none;
         }
 
         .arrow:hover {
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(255, 255, 255, 0.24);
+            border-color: rgba(255, 255, 255, 0.4);
         }
 
         .arrow.prev { left: 15px; }
@@ -359,17 +392,18 @@
         .thumb {
             width: 80px;
             height: 80px;
-            border-radius: 8px;
+            border-radius: 10px;
             object-fit: cover;
             cursor: pointer;
-            border: 2px solid transparent;
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
             opacity: 0.6;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
         }
 
         .thumb.active, .thumb:hover {
             opacity: 1;
-            border-color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
         }
 
         /* Columna de detalls del producte */
@@ -443,28 +477,33 @@
         .option-btn {
             flex: 1 1 90px;
             padding: 12px 18px;
-            background: #1a1a1a;
-            border: 1px solid #333;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 4px 14px rgba(0, 0, 0, 0.22);
             color: #fff;
-            border-radius: 8px;
+            border-radius: 12px;
             cursor: pointer;
             font-size: 0.95rem;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
             text-align: center;
         }
 
         .option-btn.active, .option-btn:hover:not(:disabled) {
-            border-color: #fff;
-            background: #2a2a2a;
+            border-color: rgba(255, 255, 255, 0.55);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 18px rgba(0, 0, 0, 0.32);
         }
 
         .option-btn:disabled {
             opacity: 0.3;
             cursor: not-allowed;
-            border-color: #222;
+            border-color: rgba(255, 255, 255, 0.07);
+            box-shadow: none;
         }
 
-        /* Modal d'Informació */
+        /* Modal d'Informació Liquid Glass */
         .modal {
             display: none;
             position: fixed;
@@ -472,7 +511,9 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background-color: rgba(0, 0, 0, 0.8);
+            background-color: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             z-index: 2000;
             justify-content: center;
             align-items: center;
@@ -480,14 +521,16 @@
         }
 
         .modal-content {
-            background-color: #1a1a1a;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: linear-gradient(155deg, rgba(36, 36, 38, 0.86) 0%, rgba(22, 22, 24, 0.92) 100%);
+            backdrop-filter: blur(26px) saturate(160%);
+            -webkit-backdrop-filter: blur(26px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             padding: 40px;
-            border-radius: 12px;
+            border-radius: 20px;
             max-width: 500px;
             width: 100%;
             position: relative;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 20px 50px rgba(0, 0, 0, 0.65);
             line-height: 1.6;
             font-weight: 300;
             text-align: left;
