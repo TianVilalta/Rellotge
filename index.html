@@ -572,6 +572,13 @@
             margin-bottom: 0;
         }
 
+        /* Amagar "Descobrir" i la fletxa en orientació vertical */
+        @media (orientation: portrait) {
+            .scroll-discover {
+                display: none;
+            }
+        }
+
         /* --- ADAPTABILITAT PER A MÒBILS --- */
         @media (max-width: 768px) {
             nav {
@@ -595,13 +602,7 @@
             }
 
             .scroll-discover {
-                bottom: 52px;
-                gap: 4px;
-            }
-
-            .discover-text {
-                font-size: 0.7rem;
-                letter-spacing: 3px;
+                display: none;
             }
 
             .dots-container {
